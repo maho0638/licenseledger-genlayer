@@ -1,0 +1,21 @@
+LOCAL QA EXECUTION 2026-11-29
+GATE: Python syntax compilation (all .py)
+COMMAND: python -m compileall -q contracts tests/local tests/direct scripts
+STATUS: PASS
+OUTPUT:
+<no stdout>
+
+GATE: Offline structural audit
+COMMAND: python scripts/static_contract_audit.py contracts/license_ledger.py
+STATUS: PASS
+OUTPUT:
+STATIC_AUDIT_OK LicenseLedger source_sha256 5299fee90a3afb49368d3fab77c44f8d417c1577520b32313d66e4c21b9298a3
+
+GATE: Local deterministic/fake-SDK tests
+COMMAND: python -m pytest tests/local -q
+STATUS: PASS
+OUTPUT:
+.........................                                                [100%]
+25 passed in 0.06s
+
+NOT EXECUTED: official GenVM lint, official Direct Mode, real Studionet

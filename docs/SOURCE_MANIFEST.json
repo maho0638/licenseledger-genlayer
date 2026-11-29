@@ -1,0 +1,106 @@
+{
+  "created_date": "2026-11-29",
+  "project": "licenseledger-genlayer",
+  "contract_path": "contracts/license_ledger.py",
+  "source_sha256": "5299fee90a3afb49368d3fab77c44f8d417c1577520b32313d66e4c21b9298a3",
+  "verified_gates": {
+    "python_compile": "PASS",
+    "offline_static_audit": "PASS",
+    "local_fake_sdk_tests": "25/25 PASS"
+  },
+  "not_verified": [
+    "official_genlayer_direct_mode",
+    "official_genvm_lint",
+    "studionet_multi_validator_finality",
+    "professional_audit"
+  ],
+  "unapproved_actions_not_performed": [
+    "git_push",
+    "git_merge",
+    "repository_visibility",
+    "chain_deployment",
+    "portal_submission"
+  ],
+  "files": [
+    {
+      "path": ".github/workflows/contract-quality.yml",
+      "sha256": "4c69d6acf050c66dde380caeca1524d88a2ce26faf69de6885367967989739fb",
+      "size_bytes": 1314
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "8e8fad4ab2eb4095270dde273e08a8a8637fa98ab10a976d5f10c5c41932a09d",
+      "size_bytes": 117
+    },
+    {
+      "path": "README.md",
+      "sha256": "885cab0463dd1953cd6d6f2f0b2c47d7c879521738330af9c5a2a85a43ff5c85",
+      "size_bytes": 6154
+    },
+    {
+      "path": "contracts/license_ledger.py",
+      "sha256": "5299fee90a3afb49368d3fab77c44f8d417c1577520b32313d66e4c21b9298a3",
+      "size_bytes": 17443
+    },
+    {
+      "path": "docs/PORTAL_SUBMISSION_DRAFT.md",
+      "sha256": "89a4a9cff3bfb2cdd605ef726a89e2764c2e8c0a39b39ecb38d803fb1ed8c949",
+      "size_bytes": 1444
+    },
+    {
+      "path": "docs/QA_RESULTS.txt",
+      "sha256": "d5dedb0cd515866f5e4e52ee64477f55449bd221db4e0c4fbed5d3871318eddf",
+      "size_bytes": 696
+    },
+    {
+      "path": "docs/QA_STATUS.md",
+      "sha256": "f693495d123a83c8c954562bb36b47c9cc5664d685d3e463273fdcc50041911d",
+      "size_bytes": 1379
+    },
+    {
+      "path": "docs/SECURITY_MODEL.md",
+      "sha256": "0cb437e8558aaf9abce2d6351173a2cb91042315f4898d2ed703bc253b4beed7",
+      "size_bytes": 4733
+    },
+    {
+      "path": "gltest.config.yaml",
+      "sha256": "04397c7bd40277456e3c0e162e7bd18bd986d5e10d850a21dda1b00a0f858e6a",
+      "size_bytes": 122
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "16d337cfab682a9857ef2f039ac31908cb165ba3dbce3ef08938039e043925c0",
+      "size_bytes": 64
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "7db260ba5053b5bc280bf9b2145917349e17bcbcc4744666d075eb4f0abac3b1",
+      "size_bytes": 250
+    },
+    {
+      "path": "scripts/static_contract_audit.py",
+      "sha256": "0a6f48b2638160f7eeb4b6b1021a2721aabb33c3001ed7d28d8bdb68540daee1",
+      "size_bytes": 1646
+    },
+    {
+      "path": "tests/direct/test_license_ledger_direct.py",
+      "sha256": "526b15f090eeecb6309cd8d3ca6356bc9ded9d853d8d5d768260f9f451585cc6",
+      "size_bytes": 6125
+    },
+    {
+      "path": "tests/local/sdk_stub.py",
+      "sha256": "4986249ab1bd7efac9e7bfc356202cd02ff88cf9e899b6c55f312b57235eb926",
+      "size_bytes": 1976
+    },
+    {
+      "path": "tests/local/test_adversarial_properties.py",
+      "sha256": "aa7d1584e008e6455913fc302a36fecf7ddc1e208daed672ff4959523933ee4f",
+      "size_bytes": 3949
+    },
+    {
+      "path": "tests/local/test_license_ledger.py",
+      "sha256": "b1749b081c77355acd3149eae6be58d0ffbb7fce581c400893ed46eb69203b81",
+      "size_bytes": 9762
+    }
+  ]
+}
