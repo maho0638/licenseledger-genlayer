@@ -16,7 +16,7 @@ def address(w):
 
 def deploy(direct_vm,direct_deploy,direct_alice):
     direct_vm.sender=direct_alice
-    c=direct_deploy('contracts/license_ledger.py')
+    c=direct_deploy('contracts/license_ledger.py', sdk_version='v0.2.16')
     c.register_work('direct_work','Teaching resource',HASH,POLICY,True)
     return c
 
