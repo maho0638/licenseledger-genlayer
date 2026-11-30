@@ -49,6 +49,22 @@ def preflight(accounts, count):
     assert len(selected) == count
     assert len({str(a.address).lower() for a in selected}) == count
     record(chain_id=CHAIN_ID, accounts=[str(a.address) for a in selected], sdk="0.19.2")
+    # Fund only the already recorded Studio test accounts, never create wallets.
+    expected = ["0xbd42f016caac3b1d4d06e6453fbd64b12db2b955","0x83f6ea9675493466ef2585d9f2e638c556d891a3"]
+    assert [str(a.address).lower() for a in selected] == expected, "Existing account identities changed"
+    target = 10**16
+    for account in selected:
+        address = str(account.address)
+        before = int(str(rpc("eth_getBalance", [address, "latest"])), 0)
+        if before < target:
+            amount = target - before
+            # Official built-in Studio faucet; one call per underfunded account.
+            tx = rpc("sim_fundAccount", [address, amount])
+            record(faucet_tx=tx, account=address, amount_wei=amount)
+            assert isinstance(tx, str) and re.fullmatch(r"0x[0-9a-fA-F]{64}", tx)
+        after = int(str(rpc("eth_getBalance", [address, "latest"])), 0)
+        record(account=address, before_wei=before, after_wei=after)
+        assert after >= target, "Faucet balance not verified; stop before deployment"
     client = get_gl_client()
     original = client.provider.make_request
     def traced(method, params):
